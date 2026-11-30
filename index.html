@@ -353,5 +353,20 @@ const API = "https://script.google.com/macros/s/AKfycbyiD4sidns3ED6YoLAPx9OAUic6
   setTimeout(function(){ if(!ok&&(v.paused||v.readyState<2)) toImage(); },3000);
 })();
 </script>
+
+<script>
+// Лічильник натискань на банер збору (бачите тільки ви, у таблиці на вкладці «Збір»)
+(function(){
+  var links=document.querySelectorAll('.ad a'); if(!links.length || typeof API==="undefined" || !API) return;
+  function hit(){
+    var uniq="1";
+    try{ var d=new Date().toISOString().slice(0,10); if(localStorage.getItem("pv-click")===d) uniq="0"; else localStorage.setItem("pv-click",d); }catch(_){}
+    var url=API+"?click=1&uniq="+uniq;
+    try{ if(navigator.sendBeacon && navigator.sendBeacon(url)) return; }catch(_){}
+    try{ fetch(url,{mode:"no-cors",keepalive:true}); }catch(_){}
+  }
+  links.forEach(function(a){ a.addEventListener('click',hit); });
+})();
+</script>
 </body>
 </html>
